@@ -1,100 +1,62 @@
-@extends('master')
+@php
+    $mapsUrl      = 'https://maps.app.goo.gl/hcf3Jm4YXNo8DzB5A';
+    $instagramUrl = 'https://www.instagram.com/pdstefanus';
+    $whatsappUrl  = 'https://api.whatsapp.com/send?phone=6287877828233&text=Hi%20Admin%20PD%20Stefanus!';
+@endphp
+<!DOCTYPE html>
+<html lang="id">
 
-@section('title')
-    PD Stefanus
-@endsection
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-@section('css')
-    @parent
-    <link href="{{ asset('css/home.css') }}" rel="stylesheet">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet">
-@endsection
+    <title>PD Stefanus Grogol · Ruang aman untuk bertumbuh</title>
+    <meta name="description"
+        content="Persekutuan Doa OMPKK St. Stefanus Grogol. Setiap Kamis pukul 19.15 di Aula St. Kristoforus Grogol. Terbuka untuk siapa saja, langsung datang tanpa perlu daftar." />
+    <meta property="og:title" content="PD Stefanus Grogol" />
+    <meta property="og:description" content="Ruang aman untuk bertumbuh bersama dalam Tuhan. Setiap Kamis, 19.15 di Aula St. Kristoforus Grogol." />
+    <meta property="og:image" content="{{ asset('images/hero.jpg') }}" />
+    <meta property="og:type" content="website" />
+    <meta property="twitter:card" content="summary_large_image" />
 
-@section('navbar')
-    @parent
-@endsection
+    <link type="image/png" href="{{ asset('images/logo pd.png') }}" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link href="{{ asset('css/landing.css') }}" rel="stylesheet">
+</head>
 
-@section('home-message')
-    @include('banner')
-@endsection
+<body class="lp">
+    <a class="lp-skip" href="#main">Langsung ke konten</a>
 
-@section('content')
-    <div class="home-main" id="main-section">
-        <div class="home-main-container">
+    @include('home.header')
 
-            @include('home/temabanner')
+    @if (session('message'))
+        <div class="lp-toast" role="status">{{ session('message') }}</div>
+    @endif
 
-            <div class="home-hero">
-                <div class="home-content-container">
-                    <div class="home-content-title">
-                        Come And Join Us<br>
-                        And Lets Grow Together in God
-                    </div>
+    <main id="main">
+        @include('home.hero')
+        @include('home.jadwal')
+        @include('home.nilai')
+        @include('home.tema')
+        @include('home.kegiatan')
+        @include('home.pertama')
+    </main>
 
-                    <div class="home-content-grid">
-                        <div class="home-content-grid-item">
-                            <i class="fa fa-clock-o" aria-hidden="true"></i><br>
-                            <span class="home-content-text">Every Thursday 19.00</span>
-                        </div>
+    @include('home.footer')
 
-                        <div class="home-content-grid-item">
-                            <i class="fa fa-home"></i><br>
-                            <span class="home-content-text">Aula St.Kristoforus Grogol</span>
-                        </div>
+    <a class="lp-wa" href="{{ $whatsappUrl }}" target="_blank" rel="noopener" aria-label="Chat admin lewat WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path>
+            <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"></path>
+        </svg>
+    </a>
+</body>
 
-                        <div class="home-content-grid-item">
-                            <i class="fa fa-signal"></i><br>
-                            <span class="home-content-text">Or join us live on ig @pdstefanus</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            @if (count($events) > 0)
-                <h1>Kegiatan PD</h1>
-            @endif
-
-            <div class="home-cards-container">
-                @foreach ($events as $key => $data)
-                    <div class="place-card-container home-card">
-
-                        <div class="place-card-container1">
-                            <span class="place-card-text">
-                                <span>{{ $data->title }}</span><br>
-                            </span>
-
-                            <span class="place-card-text1">
-                                <span>
-                                    {!! nl2br(e($data->description)) !!}
-                                </span>
-                            </span>
-                        </div>
-
-                        @if (!empty($data->media))
-                            <img 
-                                class="place-card-image" 
-                                src="{{ $data->media }}" 
-                                alt="image"
-                            />
-                        @endif
-
-                    </div>
-                @endforeach
-            </div>
-
-        </div>
-
-        <a 
-            class="float"
-            href="https://api.whatsapp.com/send?phone=6287877828233&text=Hi%20Admin%20PD%20Stefanus!"
-            target="_blank"
-        >
-            <i class="fa fa-whatsapp my-float"></i>
-        </a>
-    </div>
-
-    @include('footer')
-@endsection
-
-@section('js')
-@endsection
+</html>
